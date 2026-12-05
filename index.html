@@ -637,8 +637,8 @@
       width: 180px;
       height: 76px;
       align-items: center;
-      padding: 4px 10px;
-      background: #f8f2e9;
+      padding: 0;
+      background: transparent;
     }
 
     .footer-brand img {
@@ -1146,6 +1146,55 @@
         menuButton.classList.remove("open");
       });
     });
+
+    // Remove the logo file's pale background so the same mark sits cleanly
+    // on both the cream header and the dark footer.
+    const logoImage = document.querySelector(".brand img");
+    const makeLogoTransparent = () => {
+      if (!logoImage.naturalWidth || logoImage.dataset.transparentReady) return;
+      logoImage.dataset.transparentReady = "true";
+
+      const source = document.createElement("canvas");
+      source.width = logoImage.naturalWidth;
+      source.height = logoImage.naturalHeight;
+      const sourceContext = source.getContext("2d", { willReadFrequently: true });
+      sourceContext.drawImage(logoImage, 0, 0);
+
+      const pixels = sourceContext.getImageData(0, 0, source.width, source.height);
+      const data = pixels.data;
+      let left = source.width, top = source.height, right = 0, bottom = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const distance = Math.max(Math.abs(255 - r), Math.abs(250 - g), Math.abs(245 - b));
+        const neutral = Math.max(r, g, b) - Math.min(r, g, b) < 38;
+        if (r > 232 && g > 222 && b > 205 && neutral) {
+          data[i + 3] = Math.max(0, Math.min(255, Math.round(distance * 8)));
+        }
+        if (data[i + 3] > 8) {
+          const pixel = i / 4;
+          const x = pixel % source.width;
+          const y = Math.floor(pixel / source.width);
+          left = Math.min(left, x); right = Math.max(right, x);
+          top = Math.min(top, y); bottom = Math.max(bottom, y);
+        }
+      }
+
+      if (right < left || bottom < top) return;
+      sourceContext.putImageData(pixels, 0, 0);
+      const cropped = document.createElement("canvas");
+      cropped.width = right - left + 1;
+      cropped.height = bottom - top + 1;
+      cropped.getContext("2d").drawImage(source, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+      const transparentLogo = cropped.toDataURL("image/png");
+      document.querySelectorAll(".brand img, .footer-brand img").forEach((img) => {
+        img.onload = null;
+        img.src = transparentLogo;
+      });
+    };
+
+    if (logoImage.complete) makeLogoTransparent();
+    else logoImage.addEventListener("load", makeLogoTransparent, { once: true });
   </script>
 </body>
 </html>
