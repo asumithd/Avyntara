@@ -1,0 +1,1152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e9">
+  <meta name="description" content="Thoughtfully selected home and lifestyle products from AVYNTARA. Elevate Everyday Living.">
+  <title>AVYNTARA — Home &amp; Lifestyle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f8f2e9;
+      --cream-light: #fffaf3;
+      --sand: #ecd5ae;
+      --brown: #392416;
+      --brown-soft: #61412b;
+      --rust: #b64b1d;
+      --gold: #a66a16;
+      --text: #211a15;
+      --muted: #76685d;
+      --rule: rgba(107, 74, 41, .22);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --page-width: 1440px;
+    }
+
+    /* Base styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--page-width), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .section-heading {
+      margin: 0;
+      color: var(--brown);
+      font: 700 clamp(28px, 3.4vw, 42px)/1.15 var(--serif);
+      text-align: center;
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      text-align: center;
+    }
+
+    /* Header and navigation */
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(255, 250, 243, .97);
+      border-bottom: 1px solid rgba(255, 255, 255, .8);
+    }
+
+    .nav {
+      display: flex;
+      min-height: 98px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      width: 225px;
+      min-width: 150px;
+      align-items: center;
+    }
+
+    .brand img {
+      width: 100%;
+      max-height: 82px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .brand-fallback {
+      display: none;
+      color: var(--brown);
+      font: 700 24px/.95 var(--serif);
+      letter-spacing: .1em;
+    }
+
+    .brand-fallback small {
+      display: block;
+      margin-top: 7px;
+      font: 600 9px var(--sans);
+      letter-spacing: .26em;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(20px, 3.5vw, 48px);
+    }
+
+    .nav-links a {
+      padding: 10px 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav-links a.active {
+      padding: 7px 19px;
+      border-radius: 6px;
+      background: #a66b13;
+      color: white;
+    }
+
+    .nav-links a:hover {
+      color: var(--rust);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--brown);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      display: block;
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    /* Hero */
+    .hero {
+      background: #e9d9c4;
+    }
+
+    .hero-inner {
+      display: grid;
+      min-height: 340px;
+      grid-template-columns: minmax(300px, .86fr) minmax(0, 1.3fr);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 38px 42px 42px max(32px, calc((100vw - var(--page-width)) / 2));
+      background:
+        radial-gradient(ellipse at 15% 105%, rgba(226, 190, 137, .56), transparent 48%),
+        linear-gradient(110deg, #fbf4eb 0%, #f6eadd 100%);
+    }
+
+    .hero-rule {
+      width: 50px;
+      height: 2px;
+      margin-bottom: 13px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      max-width: 470px;
+      margin: 0;
+      color: var(--brown);
+      font: 700 clamp(32px, 4vw, 44px)/1.08 var(--serif);
+    }
+
+    .hero p {
+      max-width: 450px;
+      margin: 12px 0 18px;
+      font-size: clamp(14px, 1.5vw, 18px);
+      line-height: 1.4;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 28px;
+      border: 1px solid var(--rust);
+      border-radius: 24px;
+      background: var(--rust);
+      color: white;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #963b15;
+    }
+
+    .hero-image {
+      min-width: 0;
+      min-height: 340px;
+      overflow: hidden;
+      background: #c5a47a;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      object-position: center 58%;
+    }
+
+    /* Service benefits */
+    .benefits {
+      border-block: 1px solid rgba(255, 255, 255, .85);
+      background: var(--cream-light);
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding-block: 17px;
+    }
+
+    .benefit {
+      display: flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 16px;
+      border-right: 1px solid #b68242;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .benefit:last-child {
+      border-right: 0;
+    }
+
+    .benefit-icon {
+      display: inline-flex;
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      align-items: center;
+      justify-content: center;
+      color: #a36713;
+    }
+
+    .benefit-icon svg, .fact-icon svg, .step-icon svg,
+    .contact-link-icon svg, .footer-location svg, .inline-icon svg {
+      width: 100%; height: 100%; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .benefit-icon img, .fact-icon img, .step-icon img,
+    .contact-link-icon img, .footer-location img, .inline-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .inline-icon { display: inline-flex; width: 19px; height: 19px; }
+
+    /* Featured product */
+    .featured {
+      padding-block: 19px 18px;
+      border-bottom: 1px solid white;
+      background: #faf5ed;
+    }
+
+    .heading-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .heading-ornament::before,
+    .heading-ornament::after {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .featured-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.06fr) minmax(170px, .62fr);
+      align-items: center;
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .featured-photo {
+      aspect-ratio: 1.08;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #d5c0a4;
+    }
+
+    .featured-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 63%;
+    }
+
+    .product-info h3 {
+      margin: 0 0 7px;
+      color: var(--brown);
+      font: 700 clamp(25px, 3vw, 34px)/1.2 var(--serif);
+    }
+
+    .product-description {
+      margin: 0 0 17px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .product-fact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-weight: 500;
+    }
+
+    .fact-icon {
+      display: inline-flex;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      color: #a36713;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      border: 1px solid rgba(45, 35, 25, .12);
+      border-radius: 50%;
+    }
+
+    .red { background: #e61d24; }
+    .green { background: #83ac37; }
+    .pink { background: #ed79a0; }
+    .yellow { background: #ffc600; }
+    .orange { background: #f27912; }
+    .blue { background: #38a9df; }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .price-button,
+    .instagram-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 17px;
+      border: 1px solid var(--rust);
+      border-radius: 9px;
+      background: var(--rust);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .price-button {
+      font-size: 21px;
+    }
+
+    .instagram-button {
+      font-weight: 500;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 6px;
+      border-radius: 16px;
+      background: #f1e4d1;
+    }
+
+    .color-chair {
+      display: block;
+      min-width: 0;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid rgba(158, 111, 59, .16);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #f9efe1, #ead7bb);
+    }
+
+    .color-chair img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* Ordering steps */
+    .how-to {
+      padding-block: 6px 22px;
+      border-bottom: 1px solid white;
+      background: #fbf5ed;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+      margin-top: 9px;
+    }
+
+    .step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .step:not(:last-child)::after {
+      position: absolute;
+      top: 35px;
+      right: -20px;
+      color: #a96c15;
+      content: "›";
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .step-icon {
+      display: grid;
+      width: 60px;
+      height: 60px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f1dfc3;
+      color: #9b6312;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .step-icon img {
+      border-radius: 50%;
+    }
+
+    .step h3 {
+      margin: 5px 0 1px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .step p {
+      max-width: 210px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    /* About section */
+    .about {
+      background: #f8f2e9;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      min-height: 185px;
+      align-items: center;
+    }
+
+    .about-image {
+      align-self: stretch;
+      min-height: 185px;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 72%;
+    }
+
+    .about-copy {
+      padding: 22px 28px;
+      border-left: 2px solid #b57623;
+    }
+
+    .about-copy h2 {
+      margin: 0 0 7px;
+      color: var(--brown);
+      font: 700 28px/1.15 var(--serif);
+    }
+
+    .about-copy p {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* Contact band and footer */
+    .contact-band {
+      background: linear-gradient(100deg, #b9552e, #c75c34);
+      color: white;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      align-items: center;
+      gap: 35px;
+      padding-block: 14px;
+    }
+
+    .contact-copy {
+      padding-right: 26px;
+      border-right: 2px solid rgba(255, 255, 255, .8);
+    }
+
+    .contact-copy h2 {
+      margin: 0;
+      font: 700 27px/1.1 var(--serif);
+    }
+
+    .contact-copy p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 15px 4px 5px;
+      border-radius: 25px;
+      background: #fff7ec;
+      color: #2e241b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .contact-link-icon {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 2px solid #a86a16;
+      border-radius: 50%;
+      color: #8e5b16;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .contact-link-icon img {
+      border-radius: 50%;
+    }
+
+    .footer {
+      background: linear-gradient(110deg, #2e1d13, #432817);
+      color: white;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      align-items: center;
+      gap: 28px;
+      min-height: 82px;
+      padding-block: 12px;
+    }
+
+    .footer-brand {
+      color: #fffaf1;
+      font-size: 23px;
+      letter-spacing: .1em;
+      line-height: 1;
+    }
+
+    .footer-brand small {
+      display: block;
+      margin-top: 5px;
+      font-size: 8px;
+      letter-spacing: .23em;
+    }
+
+    .footer-tagline {
+      padding-inline: 20px;
+      border-inline: 1px solid rgba(255, 255, 255, .42);
+      color: #f3dfc1;
+      font: italic 20px var(--serif);
+      text-align: center;
+    }
+
+    .footer-location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .footer-location span:first-child {
+      color: #e5bd77;
+      display: inline-flex; width: 25px; height: 25px; flex: 0 0 25px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .container {
+        width: calc(100% - 40px);
+      }
+
+      .nav {
+        min-height: 82px;
+      }
+
+      .brand {
+        width: 185px;
+      }
+
+      .nav-links {
+        gap: 19px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+
+      .hero-inner {
+        grid-template-columns: .9fr 1.1fr;
+      }
+
+      .hero-copy {
+        padding-inline: 25px;
+      }
+
+      .featured-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .color-grid {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(6, 1fr);
+        max-width: 480px;
+        justify-self: end;
+      }
+
+      .color-chair {
+        aspect-ratio: 1;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 14px;
+      }
+
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .nav {
+        min-height: 72px;
+      }
+
+      .brand {
+        width: 165px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 14px;
+        border-top: 1px solid var(--rule);
+        background: var(--cream-light);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a,
+      .nav-links a.active {
+        padding: 11px 8px;
+        border-radius: 0;
+        border-bottom: 1px solid var(--rule);
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        order: 2;
+        padding: 27px 20px 30px;
+      }
+
+      .hero-image {
+        min-height: 230px;
+        max-height: 260px;
+      }
+
+      .hero-image img {
+        min-height: 230px;
+        max-height: 260px;
+        object-position: center 58%;
+      }
+
+      .hero h1 {
+        font-size: clamp(33px, 9.5vw, 42px);
+      }
+
+      .hero p {
+        max-width: 420px;
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+        padding-block: 8px;
+      }
+
+      .benefit {
+        justify-content: flex-start;
+        min-height: 48px;
+        padding-left: 8px;
+        border-right: 0;
+        font-size: 12px;
+      }
+
+      .benefit:nth-child(odd) {
+        border-right: 1px solid var(--rule);
+      }
+
+      .featured {
+        padding-block: 18px 22px;
+      }
+
+      .heading-ornament {
+        gap: 10px;
+      }
+
+      .heading-ornament::before,
+      .heading-ornament::after {
+        width: 22px;
+        flex: 0 0 22px;
+      }
+
+      .featured-layout {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .featured-photo {
+        aspect-ratio: 1.08;
+      }
+
+      .product-info h3 {
+        font-size: 30px;
+      }
+
+      .color-grid {
+        grid-column: auto;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        max-width: none;
+      }
+
+      .product-actions {
+        margin-top: 19px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 12px;
+        margin-top: 17px;
+      }
+
+      .step:not(:last-child)::after {
+        display: none;
+      }
+
+      .step p {
+        font-size: 13px;
+      }
+
+      .step h3 {
+        font-size: 16px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 190px;
+        max-height: 220px;
+      }
+
+      .about-copy {
+        margin: 0 16px 20px;
+        padding: 4px 0 4px 16px;
+      }
+
+      .about-copy h2 {
+        font-size: 26px;
+      }
+
+      .about-copy p {
+        font-size: 13px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding-block: 20px;
+      }
+
+      .contact-copy {
+        padding: 0 0 13px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .65);
+      }
+
+      .contact-copy h2 {
+        font-size: 25px;
+      }
+
+      .contact-copy p {
+        font-size: 13px;
+      }
+
+      .contact-links {
+        justify-content: flex-start;
+      }
+
+      .contact-link {
+        min-height: 40px;
+        gap: 7px;
+        padding-right: 10px;
+        font-size: 12px;
+      }
+
+      .contact-link-icon {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        min-height: auto;
+        padding-block: 18px;
+      }
+
+      .footer-brand {
+        font-size: 19px;
+      }
+
+      .footer-tagline {
+        padding: 0;
+        border: 0;
+        font-size: 16px;
+      }
+
+      .footer-location {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, .24);
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="AVYNTARA Home & Lifestyle">
+        <img
+          src="Elegant Avyntara Home &amp; Lifestyle Logo.png"
+          alt="AVYNTARA Home &amp; Lifestyle"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        >
+        <span class="brand-fallback">AVYNTARA<small>HOME &amp; LIFESTYLE</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+
+      <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#featured">Shop</a>
+        <a href="#about">About</a>
+        <a href="#how-to-order">How to Order</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-rule"></div>
+          <h1 id="hero-title">Thoughtful Products.<br>Everyday Comfort.</h1>
+          <p>Discover home and lifestyle products selected to add comfort, convenience and style to your everyday life.</p>
+          <a class="button" href="#featured">Explore Our Collection <span aria-hidden="true">›</span></a>
+        </div>
+
+        <!-- Place the hero lifestyle photograph at images/hero-home.jpg. -->
+        <div class="hero-image">
+        <img src="assets/hero-home.png" alt="A bright, welcoming home with a cheerful yellow children's chair" width="604" height="339">
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="AVYNTARA service qualities">
+      <div class="container benefit-grid">
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true"><img src="assets/icon-quality.png" alt="" width="42" height="48"></span><span>Quality<br>Products</span></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true"><img src="assets/icon-handpicked.png" alt="" width="45" height="48"></span><span>Handpicked<br>Selections</span></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true"><img src="assets/icon-delivery.png" alt="" width="62" height="48"></span><span>Reliable<br>Delivery</span></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true"><img src="assets/icon-trusted.png" alt="" width="50" height="48"></span><span>Trusted<br>&amp; Customer Focused</span></div>
+      </div>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="heading-ornament">
+          <h2 class="section-heading" id="featured-title">Our Featured Collection</h2>
+        </div>
+        <p class="section-subtitle">Popular picks for your home and little ones.</p>
+
+        <div class="featured-layout">
+          <!-- Featured chair image cropped from the reference PNG. -->
+          <div class="featured-photo">
+            <img src="assets/panda-baby-chair-yellow.png" alt="Yellow Panda Baby Chair on a soft rug" width="355" height="306">
+          </div>
+
+          <div class="product-info">
+            <h3>Panda Baby Chair</h3>
+            <p class="product-description">A cute and compact chair designed to add a playful touch to your little one’s space.</p>
+
+            <div class="product-fact">
+              <span class="fact-icon" aria-hidden="true"><img src="assets/icon-colours.png" alt="" width="29" height="29"></span>
+              <span>Available Colours:</span>
+              <span class="swatches" aria-label="Red, green, pink, yellow, orange and blue">
+                <span class="swatch red"></span>
+                <span class="swatch green"></span>
+                <span class="swatch pink"></span>
+                <span class="swatch yellow"></span>
+                <span class="swatch orange"></span>
+                <span class="swatch blue"></span>
+              </span>
+            </div>
+            <div class="product-fact"><span class="fact-icon" aria-hidden="true"><img src="assets/icon-dimensions.png" alt="" width="29" height="29"></span><span><strong>Dimensions:</strong> 15 × 14 × 20 inches</span></div>
+            <div class="product-fact"><span class="fact-icon" aria-hidden="true"><img src="assets/icon-weight.png" alt="" width="29" height="29"></span><span><strong>Weight:</strong> 1 kg</span></div>
+
+            <div class="product-actions">
+              <span class="price-button">Price: ₹649</span>
+              <a class="instagram-button" href="https://instagram.com/" target="_blank" rel="noreferrer">
+                <span class="inline-icon" aria-hidden="true"><img src="assets/icon-instagram.png" alt="" width="45" height="55"></span> Order on Instagram <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Chair colour thumbnails cropped from the reference PNG. -->
+          <div class="color-grid" aria-label="Panda Baby Chair colours">
+            <div class="color-chair"><img src="assets/chair-red.png" alt="Red Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+            <div class="color-chair"><img src="assets/chair-green.png" alt="Green Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+            <div class="color-chair"><img src="assets/chair-pink.png" alt="Pink Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+            <div class="color-chair"><img src="assets/chair-yellow.png" alt="Yellow Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+            <div class="color-chair"><img src="assets/chair-orange.png" alt="Orange Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+            <div class="color-chair"><img src="assets/chair-blue.png" alt="Blue Panda Baby Chair" width="92" height="91" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-to" id="how-to-order" aria-labelledby="how-to-title">
+      <div class="container">
+        <div class="heading-ornament">
+          <h2 class="section-heading" id="how-to-title">How to Order</h2>
+        </div>
+        <p class="section-subtitle">Simple steps to get your favourite products from AVYNTARA.</p>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-icon" aria-hidden="true"><img src="assets/icon-step-explore.png" alt="" width="61" height="62"></div>
+            <h3>1. Explore</h3>
+            <p>Browse our<br>available products.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon" aria-hidden="true"><img src="assets/icon-step-enquire.png" alt="" width="61" height="62"></div>
+            <h3>2. Enquire</h3>
+            <p>Send us a message<br>on Instagram.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon" aria-hidden="true"><img src="assets/icon-step-confirm.png" alt="" width="61" height="62"></div>
+            <h3>3. Confirm</h3>
+            <p>Check availability,<br>final price and<br>delivery details.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon" aria-hidden="true"><img src="assets/icon-step-order.png" alt="" width="61" height="62"></div>
+            <h3>4. Order</h3>
+            <p>Complete payment<br>after order confirmation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <!-- About vignette cropped from the reference PNG. -->
+        <div class="about-image">
+          <img src="assets/about-home-vignette.png" alt="A leafy plant, books and a small decorative house on a wooden table" width="474" height="187">
+        </div>
+        <div class="about-copy">
+          <h2 id="about-title">About AVYNTARA</h2>
+          <p>AVYNTARA is a home and lifestyle brand focused on bringing thoughtfully selected products closer to everyday customers.</p>
+          <p>We believe that even small additions can make everyday living more enjoyable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-title">Connect With Us</h2>
+          <p>Have a question or interested in a product?<br>We’re happy to help!</p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="https://instagram.com/" target="_blank" rel="noreferrer">
+            <span class="contact-link-icon" aria-hidden="true"><img src="assets/icon-instagram.png" alt="" width="45" height="55"></span>
+            <span>Message on Instagram&nbsp; ›</span>
+          </a>
+          <a class="contact-link" href="https://wa.me/" target="_blank" rel="noreferrer">
+            <span class="contact-link-icon" aria-hidden="true"><img src="assets/icon-whatsapp.png" alt="" width="49" height="55"></span>
+            <span>Chat on WhatsApp&nbsp; ›</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">AVYNTARA<small>HOME &amp; LIFESTYLE</small></div>
+      <div class="footer-tagline">Elevate Everyday Living.</div>
+      <div class="footer-location"><span aria-hidden="true"><img src="assets/icon-location.png" alt="" width="28" height="34"></span><span>Serving in Tirunelveli District,<br>Tamil Nadu.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuButton.classList.toggle("open", isOpen);
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
+
+
